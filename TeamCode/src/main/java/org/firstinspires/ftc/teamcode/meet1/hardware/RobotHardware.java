@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.meet1.hardware;
 
 import com.pedropathing.controllers.Controller;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.seattlesolvers.solverslib.drivebase.MecanumDrive;
 import com.seattlesolvers.solverslib.hardware.ServoEx;
@@ -17,7 +18,7 @@ public class RobotHardware {
     public MotorEx frontLeft, backLeft, frontRight, backRight, shooter1, shooter2, intake;
     public HardwareMap hardwareMap;
     public MecanumDrive mecanum;
-    public ServoEx hoodServo;
+    public ServoEx hoodServo, turretServo;
     public VoltageSensor voltage;
 
     public CustomPID aimPID;
@@ -52,6 +53,9 @@ public class RobotHardware {
 
         shooter2.setVeloCoefficients(Constants.Launcher.KP,Constants.Launcher.KI,Constants.Launcher.KD);
         shooter2.setFeedforwardCoefficients(Constants.Launcher.KS, Constants.Launcher.KV);
+
+        turretServo = new ServoEx(hardwareMap, "turretServo");
+        turretServo.setPwm(new PwmControl.PwmRange(500, 2500));
 
         intake = new MotorEx(hardwareMap, "intakeMotor", Motor.GoBILDA.RPM_435);
 
