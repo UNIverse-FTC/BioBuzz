@@ -135,7 +135,7 @@ public class Drivetrain {
         }
 
         Debug.updateRobot(robotPosition, targetHeading);
-
+        Debug.panelsTelemetry.addData("Turret Heading Local", Math.toDegrees(Blackboard.turretLocalHeading));
         Debug.panelsTelemetry.addData("Target Heading", Math.toDegrees(targetHeading));
         Debug.panelsTelemetry.addData("Robot Heading", Math.round(Math.toDegrees(robotPosition.heading())));
         Debug.panelsTelemetry.addData("Return Heading", Math.round(Math.toDegrees(returnHeading)));
