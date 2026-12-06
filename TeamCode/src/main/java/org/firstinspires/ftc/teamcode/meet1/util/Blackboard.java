@@ -6,7 +6,7 @@ public  class Blackboard {
     public static Pose globalPosition;
     public  static Double globalHeading;
     public  static  Pose currentHive;
-
+    public  static Double turretLocalHeading;
     public static void UpdateBlackboard()
     {
         if (globalPosition.y() < 72) {

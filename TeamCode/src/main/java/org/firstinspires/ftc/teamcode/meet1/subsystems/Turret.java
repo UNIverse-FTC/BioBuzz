@@ -13,26 +13,26 @@ public class Turret {
     private  double targetHeading;
     private Pose targetHivePosition;
 
-    private ServoEx turretServo;
+    private final ServoEx turretServo;
 
     public Turret(RobotHardware hardware)
     {
         turretServo = hardware.turretServo;
+        turretServo.setInverted(true);
     }
-    void updateTurret()
+    public void update()
     {
         targetHivePosition = Blackboard.currentHive;
-        currentLocalHeading = turretServo.getRawPosition();
+        currentLocalHeading = turretServo.getRawPosition() * 300;
+        Blackboard.turretLocalHeading = currentLocalHeading;
 
     }
-    void initTurret()
-    {
 
-    }
     void AimTurret()
     {
         targetHeading = getTargetHeading(targetHivePosition, Blackboard.globalPosition);
-
+        targetHeading = Math.toDegrees(targetHeading);
+        turretServo.set(targetHeading/300);
     }
 
     double getTargetHeading(Pose target, Pose current)
