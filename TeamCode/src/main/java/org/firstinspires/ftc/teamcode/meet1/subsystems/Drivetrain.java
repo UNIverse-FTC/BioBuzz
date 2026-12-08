@@ -74,9 +74,10 @@ public class Drivetrain {
 
         follower.update();
         robotPosition = follower.pose();
+        selectTargetHive();
         Blackboard.globalPosition = follower.pose();
         Blackboard.globalHeading = robotPosition.heading();
-        hivePosition = Blackboard.currentHive;
+        Blackboard.currentHive = hivePosition;
 
         targetHeading = getAimHeading(hivePosition, robotPosition);
 
@@ -195,5 +196,15 @@ public class Drivetrain {
 
         }
 
+    }
+
+    public void selectTargetHive()
+    {
+        if (robotPosition.y() < 72) {
+            hivePosition = Constants.RED_HIVE_SOUTH;
+        }
+        else {
+            hivePosition = Constants.RED_HIVE_NORTH;
+        }
     }
 }

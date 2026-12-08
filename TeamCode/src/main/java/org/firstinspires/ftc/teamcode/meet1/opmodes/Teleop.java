@@ -123,8 +123,7 @@ public class Teleop extends LinearOpMode {
                 button.update();
             }
 
-            Blackboard.UpdateBlackboard();
-        }
+         }
     }
 
     public void adjustFallBackSpeed(int m) {
