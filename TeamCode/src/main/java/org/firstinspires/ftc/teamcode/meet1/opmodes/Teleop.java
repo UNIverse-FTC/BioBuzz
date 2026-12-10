@@ -10,8 +10,6 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.meet1.hardware.RobotHardware;
 import org.firstinspires.ftc.teamcode.meet1.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.meet1.subsystems.Launcher;
-import org.firstinspires.ftc.teamcode.meet1.subsystems.Turret;
-import org.firstinspires.ftc.teamcode.meet1.util.Blackboard;
 import org.firstinspires.ftc.teamcode.meet1.util.Debug;
 import org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.Button;
 import org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ContinuousButton;
@@ -27,8 +25,7 @@ public class Teleop extends LinearOpMode {
     public Launcher launcher;
     public Intake intake;
     public Drivetrain drivetrain;
-    public  Turret turret;
-    Button manualSpeedUp, manualSpeedDown, toggleOverride, poseReset, armShooter, speedMode, toggleAim, intakeToggle, autoToLaunch, emergencyStop, fieldCentric, ejectIntake;
+    public Button manualSpeedUp, manualSpeedDown, toggleOverride, poseReset, armShooter, speedMode, toggleAim, intakeToggle, autoToLaunch, emergencyStop, fieldCentric, ejectIntake;
     double fallBackSpeed = 2740;
     double speed = 1;
 
@@ -40,7 +37,6 @@ public class Teleop extends LinearOpMode {
         launcher = new Launcher(robotHardware);
         intake = new Intake(robotHardware);
         drivetrain = new Drivetrain(robotHardware, this);
-        turret = new Turret(robotHardware);
         Debug.init(telemetry);
 
         waitForStart();
@@ -116,7 +112,6 @@ public class Teleop extends LinearOpMode {
             launcher.update();
             intake.update();
             drivetrain.update();
-            turret.update();
             Debug.update();
 
             for (Button button : buttons) {
