@@ -58,7 +58,6 @@ public class Teleop extends LinearOpMode {
                 .addCommand(robotSystems.intakeControl, robotSystems.intakeControl::deactivate)
                 .build();
 
-        robotSystems.controller.runCommand(intakeCommand);
 
         List<Button> buttons = List.of(
                 manualSpeedUp = new MomentarySwitchButton(gamepad1, DPAD_UP, () -> adjustFallBackSpeed(1)),
@@ -79,6 +78,8 @@ public class Teleop extends LinearOpMode {
                 ejectIntake = new ContinuousButton(gamepad1, Y)
 
         );
+
+        robotSystems.controller.runCommand(intakeCommand);
 
         while (opModeIsActive()) {
 
