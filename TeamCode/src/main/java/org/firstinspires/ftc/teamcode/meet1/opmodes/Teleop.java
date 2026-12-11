@@ -54,7 +54,7 @@ public class Teleop extends LinearOpMode {
 
         CommandScript intakeCommand = new CommandScript.Builder()
                 .addCommand(robotSystems.intakeControl, robotSystems.intakeControl::activate)
-                .addPause(4)
+                .addCommand(robotSystems.utilControl, () -> robotSystems.utilControl.wait(4))
                 .addCommand(robotSystems.intakeControl, robotSystems.intakeControl::deactivate)
                 .build();
 

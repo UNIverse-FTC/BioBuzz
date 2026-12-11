@@ -12,16 +12,14 @@ public class IntakeControl extends Intake implements Control {
 
     @Override
     public boolean isBusy() {
-        return busy;
+        return !ready;
     }
 
     public void activate() {
-        busy = true;
         suck();
     }
 
     public void deactivate() {
-        busy = false;
         stoppySloppy();
     }
 }
