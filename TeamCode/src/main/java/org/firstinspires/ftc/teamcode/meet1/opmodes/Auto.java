@@ -5,29 +5,39 @@ import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.meet1.autonomous.SubsystemStorage;
 import org.firstinspires.ftc.teamcode.meet1.hardware.RobotHardware;
 import org.firstinspires.ftc.teamcode.meet1.autonomous.PathExecutor;
 import org.firstinspires.ftc.teamcode.meet1.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.meet1.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.meet1.subsystems.Launcher;
-import org.firstinspires.ftc.teamcode.meet1.subsystems.Subsystems;
+import org.firstinspires.ftc.teamcode.meet1.subsystems.Subsystem;
 import org.firstinspires.ftc.teamcode.meet1.util.Debug;
 import org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.Button;
 import org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ToggleButton;
 
+import java.util.List;
+
 @Autonomous(name = "\uD83E\uDD16 Autonomous")
 public class Auto extends LinearOpMode {
 
+    Launcher launcher;
+    Intake intake;
+    Drivetrain drivetrain;
 
     public void runOpMode()
     {
 
         RobotHardware robotHardware = new RobotHardware(hardwareMap);
-        Launcher launcher = new Launcher(robotHardware);
-        Intake intake = new Intake(robotHardware);
-        Drivetrain drivetrain = new Drivetrain(robotHardware, null);
 
-        Subsystems subsystems = new Subsystems(intake, launcher, drivetrain);
+
+        List<Subsystem> subsystems = List.of(
+                launcher = new Launcher(robotHardware),
+                intake = new Intake(robotHardware),
+                drivetrain = new Drivetrain(robotHardware, null)
+        );
+        SubsystemStorage subsystemStorage = new SubsystemStorage(intake, drivetrain, launcher);
+
 
         PathExecutor pathExecutor = new PathExecutor(robotHardware);
 
@@ -55,7 +65,7 @@ public class Auto extends LinearOpMode {
         }
 
         waitForStart();
-        pathExecutor.init(subsystems, autoSelector);
+        pathExecutor.init(subsystemStorage, autoSelector);
 
 
         while (opModeIsActive()) {

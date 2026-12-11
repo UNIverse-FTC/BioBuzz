@@ -10,12 +10,14 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.meet1.hardware.RobotHardware;
 import org.firstinspires.ftc.teamcode.meet1.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.meet1.subsystems.Launcher;
+import org.firstinspires.ftc.teamcode.meet1.subsystems.Subsystem;
 import org.firstinspires.ftc.teamcode.meet1.util.Debug;
 import org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.Button;
 import org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ContinuousButton;
 import org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.MomentarySwitchButton;
 import org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ToggleButton;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -33,16 +35,16 @@ public class Teleop extends LinearOpMode {
     {
 
         RobotHardware robotHardware = new RobotHardware(hardwareMap);
-
-        launcher = new Launcher(robotHardware);
-        intake = new Intake(robotHardware);
-        drivetrain = new Drivetrain(robotHardware, this);
         Debug.init(telemetry);
 
         waitForStart();
 
 
-
+        List<Subsystem> subsystems = List.of(
+                launcher = new Launcher(robotHardware),
+                intake = new Intake(robotHardware),
+                drivetrain = new Drivetrain(robotHardware, this)
+        );
 
         List<Button> buttons = List.of(
                 manualSpeedUp = new MomentarySwitchButton(gamepad1, DPAD_UP, () -> adjustFallBackSpeed(1)),
@@ -108,16 +110,15 @@ public class Teleop extends LinearOpMode {
 
 
             Debug.telemetry.addLine("Distance: " + drivetrain.calculateDistance());
-
-            launcher.update();
-            intake.update();
-            drivetrain.update();
             Debug.update();
 
             for (Button button : buttons) {
                 button.update();
             }
 
+            for (Subsystem subsystem : subsystems) {
+                subsystem.update();
+            }
          }
     }
 

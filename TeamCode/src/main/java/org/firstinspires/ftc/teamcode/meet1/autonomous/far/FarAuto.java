@@ -2,13 +2,13 @@ package org.firstinspires.ftc.teamcode.meet1.autonomous.far;
 
 import com.pedropathing.math.Pose;
 
+import org.firstinspires.ftc.teamcode.meet1.autonomous.SubsystemStorage;
 import org.firstinspires.ftc.teamcode.meet1.autonomous.SuperAuto;
-import org.firstinspires.ftc.teamcode.meet1.subsystems.Subsystems;
 
 public class FarAuto extends SuperAuto {
 
     FarPaths autoPath;
-    public FarAuto(Subsystems subsystems) {
+    public FarAuto(SubsystemStorage subsystems) {
         super(subsystems);
         autoPath = new FarPaths();
     }

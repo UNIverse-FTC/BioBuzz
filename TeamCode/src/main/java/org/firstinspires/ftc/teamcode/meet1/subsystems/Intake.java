@@ -6,7 +6,7 @@ import org.firstinspires.ftc.teamcode.meet1.util.Debug;
 
 
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
-public class Intake {
+public class Intake extends Subsystem {
 
     MotorEx intakeMotor;
     private double targetRPM = 0;
@@ -28,6 +28,7 @@ public class Intake {
         targetRPM = 0;
     }
 
+    @Override
     public void update() {
 
         intakeMotor.set(targetRPM / (435 * 0.9));

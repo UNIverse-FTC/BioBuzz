@@ -7,7 +7,6 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.meet1.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.meet1.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.meet1.subsystems.Launcher;
-import org.firstinspires.ftc.teamcode.meet1.subsystems.Subsystems;
 
 public class SuperAuto implements Auto {
 
@@ -25,7 +24,7 @@ public class SuperAuto implements Auto {
 
     //NearPaths autoPath = new NearPaths();
 
-    public SuperAuto(Subsystems subsystems) {
+    public SuperAuto(SubsystemStorage subsystems) {
         this.intake = subsystems.intake;
         this.launcher = subsystems.launcher;
         this.drivetrain = subsystems.drivetrain;

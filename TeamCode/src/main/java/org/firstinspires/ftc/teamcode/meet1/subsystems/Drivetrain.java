@@ -19,7 +19,7 @@ import org.firstinspires.ftc.teamcode.meet1.util.Constants;
 import org.firstinspires.ftc.teamcode.meet1.util.CustomPID;
 import org.firstinspires.ftc.teamcode.meet1.util.Debug;
 
-public class Drivetrain {
+public class Drivetrain extends Subsystem {
 
     public final  MecanumDrive driveTrain;
     public Follower follower;
@@ -70,6 +70,7 @@ public class Drivetrain {
         this.turn = turn;
     }
 
+    @Override
     public void update() {
 
         follower.update();
@@ -207,4 +208,6 @@ public class Drivetrain {
             hivePosition = Constants.RED_HIVE_NORTH;
         }
     }
+
+
 }

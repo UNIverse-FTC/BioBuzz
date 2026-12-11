@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.meet1.subsystems.enums.LauncherState;
 import org.firstinspires.ftc.teamcode.meet1.util.Debug;
 
 
-public class Launcher {
+public class Launcher extends Subsystem {
 
     private MotorEx motor1, motor2;
 
@@ -43,6 +43,8 @@ public class Launcher {
 
         initLUTs();
     }
+
+    @Override
     public void update() {
         motor1.set(targetRPM1 / (6000 * 0.9));
         motor2.set(targetRPM2 / (6000 * 0.9));
