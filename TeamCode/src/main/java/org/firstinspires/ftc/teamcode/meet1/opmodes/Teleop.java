@@ -1,31 +1,38 @@
 package org.firstinspires.ftc.teamcode.meet1.opmodes;
 
-import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.*;
-
-import org.firstinspires.ftc.teamcode.meet1.subsystems.Intake;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.A;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.B;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.DPAD_DOWN;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.DPAD_UP;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.LEFT_BUMPER;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.LEFT_TRIGGER;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.RIGHT_BUMPER;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.RIGHT_TRIGGER;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.X;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.Y;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.meet1.command.CommandScript;
 import org.firstinspires.ftc.teamcode.meet1.hardware.RobotHardware;
 import org.firstinspires.ftc.teamcode.meet1.subsystems.Drivetrain;
-import org.firstinspires.ftc.teamcode.meet1.subsystems.Launcher;
-import org.firstinspires.ftc.teamcode.meet1.subsystems.Subsystem;
+import org.firstinspires.ftc.teamcode.meet1.subsystems.RobotSystems;
+import org.firstinspires.ftc.teamcode.meet1.subsystems.control.IntakeControl;
+import org.firstinspires.ftc.teamcode.meet1.subsystems.control.LauncherControl;
 import org.firstinspires.ftc.teamcode.meet1.util.Debug;
 import org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.Button;
 import org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ContinuousButton;
 import org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.MomentarySwitchButton;
 import org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ToggleButton;
 
-import java.util.ArrayList;
 import java.util.List;
 
 
-
-@TeleOp(name="\uD83C\uDFAE TeleOp")
+@TeleOp(name="\uD83C\uDFAE TEST TeleOp")
 public class Teleop extends LinearOpMode {
-    public Launcher launcher;
-    public Intake intake;
+    public LauncherControl launcher;
+    public IntakeControl intake;
     public Drivetrain drivetrain;
     public Button manualSpeedUp, manualSpeedDown, toggleOverride, poseReset, armShooter, speedMode, toggleAim, intakeToggle, autoToLaunch, emergencyStop, fieldCentric, ejectIntake;
     double fallBackSpeed = 2740;
@@ -39,12 +46,19 @@ public class Teleop extends LinearOpMode {
 
         waitForStart();
 
+        RobotSystems robotSystems = new RobotSystems(robotHardware);
 
-        List<Subsystem> subsystems = List.of(
-                launcher = new Launcher(robotHardware),
-                intake = new Intake(robotHardware),
-                drivetrain = new Drivetrain(robotHardware, this)
-        );
+        drivetrain = new Drivetrain(robotHardware, this);
+        intake = robotSystems.intakeControl;
+        launcher = robotSystems.launcherControl;
+
+        CommandScript intakeCommand = new CommandScript.Builder()
+                .addCommand(robotSystems.intakeControl, robotSystems.intakeControl::activate)
+                .addPause(4)
+                .addCommand(robotSystems.intakeControl, robotSystems.intakeControl::deactivate)
+                .build();
+
+        robotSystems.controller.runCommand(intakeCommand);
 
         List<Button> buttons = List.of(
                 manualSpeedUp = new MomentarySwitchButton(gamepad1, DPAD_UP, () -> adjustFallBackSpeed(1)),
@@ -116,9 +130,7 @@ public class Teleop extends LinearOpMode {
                 button.update();
             }
 
-            for (Subsystem subsystem : subsystems) {
-                subsystem.update();
-            }
+            robotSystems.update();
          }
     }
 

@@ -18,4 +18,9 @@ public class RobotSystems {
         controller = new Controller(this);
     }
 
+    public void update() {
+        launcherControl.update();
+        intakeControl.update();
+    }
+
 }
