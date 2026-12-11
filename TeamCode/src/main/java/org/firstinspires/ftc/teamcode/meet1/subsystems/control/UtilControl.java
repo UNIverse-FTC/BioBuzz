@@ -18,7 +18,7 @@ public class UtilControl extends Subsystem implements Control {
 
     @Override
     public boolean isBusy() {
-        return !timing;
+        return timing;
     }
 
     @Override
