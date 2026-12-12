@@ -1,17 +1,26 @@
 package org.firstinspires.ftc.teamcode.meet1.opmodes;
 
-import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.*;
-
-import org.firstinspires.ftc.teamcode.meet1.subsystems.Intake;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.A;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.B;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.DPAD_DOWN;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.DPAD_UP;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.LEFT_BUMPER;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.LEFT_TRIGGER;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.RIGHT_BUMPER;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.RIGHT_TRIGGER;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.X;
+import static org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ButtonType.Y;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.meet1.command.CommandScript;
 import org.firstinspires.ftc.teamcode.meet1.hardware.RobotHardware;
 import org.firstinspires.ftc.teamcode.meet1.subsystems.Drivetrain;
-import org.firstinspires.ftc.teamcode.meet1.subsystems.Launcher;
-import org.firstinspires.ftc.teamcode.meet1.subsystems.Turret;
-import org.firstinspires.ftc.teamcode.meet1.util.Blackboard;
+import org.firstinspires.ftc.teamcode.meet1.subsystems.RobotSystem;
+import org.firstinspires.ftc.teamcode.meet1.subsystems.control.DrivetrainControl;
+import org.firstinspires.ftc.teamcode.meet1.subsystems.control.IntakeControl;
+import org.firstinspires.ftc.teamcode.meet1.subsystems.control.LauncherControl;
 import org.firstinspires.ftc.teamcode.meet1.util.Debug;
 import org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.Button;
 import org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ContinuousButton;
@@ -21,14 +30,12 @@ import org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.ToggleButton;
 import java.util.List;
 
 
-
 @TeleOp(name="\uD83C\uDFAE TeleOp")
 public class Teleop extends LinearOpMode {
-    public Launcher launcher;
-    public Intake intake;
-    public Drivetrain drivetrain;
-    public  Turret turret;
-    Button manualSpeedUp, manualSpeedDown, toggleOverride, poseReset, armShooter, speedMode, toggleAim, intakeToggle, autoToLaunch, emergencyStop, fieldCentric, ejectIntake;
+    public LauncherControl launcher;
+    public IntakeControl intake;
+    public DrivetrainControl drivetrain;
+    public Button manualSpeedUp, manualSpeedDown, toggleOverride, poseReset, armShooter, speedMode, toggleAim, intakeToggle, autoToLaunch, emergencyStop, fieldCentric, ejectIntake;
     double fallBackSpeed = 2740;
     double speed = 1;
 
@@ -36,17 +43,26 @@ public class Teleop extends LinearOpMode {
     {
 
         RobotHardware robotHardware = new RobotHardware(hardwareMap);
-
-        launcher = new Launcher(robotHardware);
-        intake = new Intake(robotHardware);
-        drivetrain = new Drivetrain(robotHardware, this);
-        turret = new Turret(robotHardware);
         Debug.init(telemetry);
 
         waitForStart();
 
+        RobotSystem robotSystem = new RobotSystem(robotHardware);
 
+        drivetrain = robotSystem.drivetrainControl;
+        intake = robotSystem.intakeControl;
+        launcher = robotSystem.launcherControl;
 
+        CommandScript launchSequence = new CommandScript.Builder(robotSystem)
+                .addCommand(drivetrain::activateAim)
+                .addCommand(launcher::activate)
+                .addPauseUntil(launcher.ready,drivetrain.aimed,drivetrain.velocityLow)
+                .addCommand(intake::activate)
+                .addPause(1)
+                .addCommand(drivetrain::deactivateAim)
+                .addCommand(launcher::stop)
+                .addCommand(intake::stoppySloppy)
+                .build();
 
         List<Button> buttons = List.of(
                 manualSpeedUp = new MomentarySwitchButton(gamepad1, DPAD_UP, () -> adjustFallBackSpeed(1)),
@@ -57,7 +73,7 @@ public class Teleop extends LinearOpMode {
 
                 armShooter = new ToggleButton(gamepad1, A),
                 speedMode = new ContinuousButton(gamepad1, LEFT_BUMPER, this::slowMode, this::normalMode),
-                toggleAim = new MomentarySwitchButton(gamepad1, LEFT_TRIGGER, () -> drivetrain.aim(true)),
+                toggleAim = new MomentarySwitchButton(gamepad1, LEFT_TRIGGER),
                 intakeToggle = new ContinuousButton(gamepad1, RIGHT_TRIGGER),
                 autoToLaunch = new MomentarySwitchButton(gamepad1, X, () -> drivetrain.driveToLaunch()),
                 fieldCentric = new ToggleButton(gamepad1, RIGHT_BUMPER,
@@ -67,6 +83,8 @@ public class Teleop extends LinearOpMode {
                 ejectIntake = new ContinuousButton(gamepad1, Y)
 
         );
+
+//        robotSystem.controller.runCommand(launchSequence);
 
         while (opModeIsActive()) {
 
@@ -79,6 +97,9 @@ public class Teleop extends LinearOpMode {
 
             Debug.telemetry.addLine("Manual Speed: "  + fallBackSpeed);
 
+            if (toggleAim.get()) {
+                robotSystem.controller.runCommand(launchSequence);
+            }
             if (armShooter.get()) {
                 if (toggleOverride.get()) {
                     launcher.shooterLeft.setRPM(fallBackSpeed);
@@ -99,30 +120,26 @@ public class Teleop extends LinearOpMode {
             }
 
             if (gamepad1.right_trigger_pressed) {
-                intake.suck();
+                intake.activate();
             }
             else {
                 if (gamepad1.y) {
                     intake.eject();
                 }
                 else {
-                    intake.stoppySloppy();
+                    intake.deactivate();
                 }
             }
 
 
             Debug.telemetry.addLine("Distance: " + drivetrain.calculateDistance());
-
-            launcher.update();
-            intake.update();
-            drivetrain.update();
-            turret.update();
             Debug.update();
 
             for (Button button : buttons) {
                 button.update();
             }
 
+            robotSystem.update();
          }
     }
 

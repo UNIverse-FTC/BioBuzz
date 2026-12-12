@@ -12,7 +12,6 @@ import org.firstinspires.ftc.teamcode.meet1.autonomous.near.NearAuto;
 import org.firstinspires.ftc.teamcode.meet1.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.meet1.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.meet1.subsystems.Launcher;
-import org.firstinspires.ftc.teamcode.meet1.subsystems.Subsystems;
 import org.firstinspires.ftc.teamcode.meet1.util.enhancedinput.Button;
 
 public class PathExecutor {
@@ -33,7 +32,7 @@ public class PathExecutor {
     public PathExecutor(RobotHardware robotHardware) {
         this.hardwareMap = robotHardware.hardwareMap;
     }
-    public void init(Subsystems subsystems, Button auto) {
+    public void init(SubsystemStorage subsystems, Button auto) {
 
 
         if (auto.get()) {

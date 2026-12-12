@@ -31,7 +31,7 @@ public class RobotHardware {
 
         voltage = hardwareMap.get(VoltageSensor.class, "Control Hub");
 
-        webcam = hardwareMap.get(WebcamName.class, "Webcam");
+//        webcam = hardwareMap.get(WebcamName.class, "Webcam");
         frontLeft = new MotorEx(hardwareMap, "frontLeft", Motor.GoBILDA.RPM_312);
         frontLeft.setInverted(true);
         frontRight = new MotorEx(hardwareMap, "frontRight", Motor.GoBILDA.RPM_312);
@@ -54,8 +54,8 @@ public class RobotHardware {
         shooter2.setVeloCoefficients(Constants.Launcher.KP,Constants.Launcher.KI,Constants.Launcher.KD);
         shooter2.setFeedforwardCoefficients(Constants.Launcher.KS, Constants.Launcher.KV);
 
-        turretServo = new ServoEx(hardwareMap, "turretServo");
-        turretServo.setPwm(new PwmControl.PwmRange(500, 2500));
+//        turretServo = new ServoEx(hardwareMap, "turretServo");
+//        turretServo.setPwm(new PwmControl.PwmRange(500, 2500));
 
         intake = new MotorEx(hardwareMap, "intakeMotor", Motor.GoBILDA.RPM_435);
 

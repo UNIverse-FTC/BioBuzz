@@ -2,13 +2,13 @@ package org.firstinspires.ftc.teamcode.meet1.autonomous.near;
 
 import com.pedropathing.math.Pose;
 
+import org.firstinspires.ftc.teamcode.meet1.autonomous.SubsystemStorage;
 import org.firstinspires.ftc.teamcode.meet1.autonomous.SuperAuto;
-import org.firstinspires.ftc.teamcode.meet1.subsystems.Subsystems;
 
 public class NearAuto extends SuperAuto {
     NearPaths autoPath;
 
-    public NearAuto(Subsystems subsystems) {
+    public NearAuto(SubsystemStorage subsystems) {
         super(subsystems);
         autoPath = new NearPaths();
     }
