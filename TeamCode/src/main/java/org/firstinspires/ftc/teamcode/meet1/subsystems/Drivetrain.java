@@ -23,8 +23,8 @@ public class Drivetrain extends Subsystem {
 
     public final  MecanumDrive driveTrain;
     public Follower follower;
-    private Pose robotPosition;
-    public boolean aiming = false;
+    protected Pose robotPosition;
+    private boolean aiming = false;
 
     private CustomPID aimPID;
 
@@ -41,23 +41,21 @@ public class Drivetrain extends Subsystem {
 
     private DrivePowers drivePowers;
 
-    private double targetHeading;
+    protected double targetHeading;
 
     private int aimState;
 
     private ElapsedTime timer;
     Pose hivePosition;
 
-    Teleop teleop;
     private double forward, lateral, turn;
-    public Drivetrain(RobotHardware hardware, Teleop teleop) {
+    public Drivetrain(RobotHardware hardware) {
 
         driveTrain = hardware.mecanum;
         aimPID = hardware.aimPID;
 
         headingPID = hardware.headingPID;
 
-        this.teleop = teleop;
         follower = org.firstinspires.ftc.teamcode.pedro.Constants.create(hardware.hardwareMap);
         follower.setPose(OpModeStorage.autonomousEndPose);
     }
@@ -92,38 +90,38 @@ public class Drivetrain extends Subsystem {
             }
             Debug.panelsTelemetry.addLine(drivePowers.toString());
             if (aiming) {
-                Pose aimPose = new Pose(0,0);
-                switch (aimState) {
-                    case (0):
-                        aimPose = robotPosition;
-                        teleop.launcher.shoot(calculateDistance());
-                        aimState++;
-                        break;
-                    case (1):
-                        follower.hold(aimPose);
-                        aimState++;
-                        break;
-                    case (2):
-                        double error = Math.abs(robotPosition.heading() - aimPose.heading());
-                        if (error < Math.toRadians(10) && follower.velocity().vx < 0.5 && follower.velocity().vy < 0.5) {
-                            aimState++;
-                        }
-                        break;
-                    case (3):
-                        if (teleop.launcher.ready1 && teleop.launcher.ready2) {
-                            teleop.intake.suck();
-                            timer.reset();
-                            aimState++;
-                        }
-                        break;
-                    case (4):
-                        if (timer.seconds() > 0.8) {
-                            teleop.intake.stoppySloppy();
-                            aiming = false;
-                        }
-                        break;
-                }
-//                autoAim(targetHeading);
+//                Pose aimPose = new Pose(0,0);
+//                switch (aimState) {
+//                    case (0):
+//                        aimPose = robotPosition;
+//                        teleop.launcher.shoot(calculateDistance());
+//                        aimState++;
+//                        break;
+//                    case (1):
+//                        follower.hold(aimPose);
+//                        aimState++;
+//                        break;
+//                    case (2):
+//                        double error = Math.abs(robotPosition.heading() - aimPose.heading());
+//                        if (error < Math.toRadians(10) && follower.velocity().vx < 0.5 && follower.velocity().vy < 0.5) {
+//                            aimState++;
+//                        }
+//                        break;
+//                    case (3):
+//                        if (teleop.launcher.ready1 && teleop.launcher.ready2) {
+//                            teleop.intake.suck();
+//                            timer.reset();
+//                            aimState++;
+//                        }
+//                        break;
+//                    case (4):
+//                        if (timer.seconds() > 0.8) {
+//                            teleop.intake.stoppySloppy();
+//                            aiming = false;
+//                        }
+//                        break;
+//                }
+                //                autoAim(targetHeading);
                 drivePowers = ManualDrive.headingLock(follower, headingPID, drivePowers, targetHeading);
                 ManualDrive.driveOrHold(
                         follower,
@@ -137,7 +135,6 @@ public class Drivetrain extends Subsystem {
         }
 
         Debug.updateRobot(robotPosition, targetHeading);
-        Debug.panelsTelemetry.addData("Turret Heading Local", Math.toDegrees(Blackboard.turretLocalHeading));
         Debug.panelsTelemetry.addData("Target Heading", Math.toDegrees(targetHeading));
         Debug.panelsTelemetry.addData("Robot Heading", Math.round(Math.toDegrees(robotPosition.heading())));
         Debug.panelsTelemetry.addData("Return Heading", Math.round(Math.toDegrees(returnHeading)));
@@ -145,7 +142,11 @@ public class Drivetrain extends Subsystem {
         Debug.telemetry.addLine("Aiming?: " + aiming);
 
         Debug.updateActiveHive(hivePosition);
+        childUpdate();
+        Blackboard.globalDistance = calculateDistance();
     }
+    protected void childUpdate() {}
+
     public void aim(boolean active) {
         if (active) {
             aimState = 0;

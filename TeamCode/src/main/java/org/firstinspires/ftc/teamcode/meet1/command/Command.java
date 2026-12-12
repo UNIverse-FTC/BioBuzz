@@ -1,16 +1,13 @@
 package org.firstinspires.ftc.teamcode.meet1.command;
 
-import org.firstinspires.ftc.teamcode.meet1.subsystems.control.Control;
+import org.firstinspires.ftc.teamcode.meet1.subsystems.control.Controller;
 
-import java.util.Arrays;
-import java.util.List;
-
-public class Command {
+class Command {
     public Runnable command;
-    public Control controller;
+    public Controller controller;
 
     public boolean completed = false;
-    public Command(Control controller, Runnable command) {
+    public Command(Controller controller, Runnable command) {
         this.command = command;
         this.controller = controller;
     }

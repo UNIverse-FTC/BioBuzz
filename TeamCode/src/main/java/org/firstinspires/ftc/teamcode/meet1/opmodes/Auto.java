@@ -34,7 +34,7 @@ public class Auto extends LinearOpMode {
         List<Subsystem> subsystems = List.of(
                 launcher = new Launcher(robotHardware),
                 intake = new Intake(robotHardware),
-                drivetrain = new Drivetrain(robotHardware, null)
+                drivetrain = new Drivetrain(robotHardware)
         );
         SubsystemStorage subsystemStorage = new SubsystemStorage(intake, drivetrain, launcher);
 
@@ -74,6 +74,7 @@ public class Auto extends LinearOpMode {
         }
 
         OpModeStorage.autonomousEndPose = pathExecutor.follower.pose();
+
 
     }
 

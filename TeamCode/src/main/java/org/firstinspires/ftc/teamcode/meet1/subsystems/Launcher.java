@@ -56,8 +56,11 @@ public class Launcher extends Subsystem {
 
         Debug.debugPID(targetRPM1, RPM1, targetRPM2, RPM2);
 
-
+        childUpdate();
     }
+
+
+    protected void childUpdate() {}
 
     public void shoot(double distance) {
         shooterLeft.setRPM(pollenLUT.get(distance));

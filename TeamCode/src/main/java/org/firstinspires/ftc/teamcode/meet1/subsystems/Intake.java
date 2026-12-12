@@ -13,7 +13,7 @@ public class Intake extends Subsystem {
 
     private double RPM = 0;
 
-    public boolean ready = false;
+    protected boolean ready = false;
     public Intake(RobotHardware robotHardware) {
         intakeMotor = robotHardware.intake;
     }
@@ -40,7 +40,10 @@ public class Intake extends Subsystem {
         Debug.panelsTelemetry.addData("Intake RPM", RPM);
 
         ready = Math.abs(RPM - targetRPM) < 100;
+        childUpdate();
     }
+
+    protected void childUpdate() {}
 
 
 
