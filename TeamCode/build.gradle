@@ -35,5 +35,5 @@ android {
 
 dependencies {
     implementation project(':FtcRobotController')
-    implementation "org.solverslib:core:SNAPSHOT-7cdcc66"
+    implementation "org.solverslib:core:0.3.6"
 }

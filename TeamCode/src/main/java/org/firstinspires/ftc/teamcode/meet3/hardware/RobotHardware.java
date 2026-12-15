@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.seattlesolvers.solverslib.drivebase.MecanumDrive;
-import com.seattlesolvers.solverslib.hardware.ServoEx;
+import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.Motor.RunMode;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
@@ -18,7 +18,7 @@ public class RobotHardware {
     public MotorEx frontLeft, backLeft, frontRight, backRight, shooter1, shooter2, intake;
     public HardwareMap hardwareMap;
     public MecanumDrive mecanum;
-    public ServoEx hoodServo, turretServo;
+    public ServoEx hoodServo, turretServoRight, turretServoLeft;
     public VoltageSensor voltage;
 
     public CustomPID aimPID;
@@ -54,8 +54,10 @@ public class RobotHardware {
         shooter2.setVeloCoefficients(Constants.Launcher.KP, Constants.Launcher.KI, Constants.Launcher.KD);
         shooter2.setFeedforwardCoefficients(Constants.Launcher.KS, Constants.Launcher.KV);
 
-        turretServo = new ServoEx(hardwareMap, "turretServo");
-        turretServo.setPwm(new PwmControl.PwmRange(500, 2500));
+        turretServoRight = new ServoEx(hardwareMap, "turretServoRight");
+        turretServoRight = new ServoEx(hardwareMap, "turretServoLeft");
+        turretServoRight.setPwm(new PwmControl.PwmRange(500, 2500));
+        turretServoLeft.setPwm(new PwmControl.PwmRange(500, 2500));
 
         intake = new MotorEx(hardwareMap, "intakeMotor", Motor.GoBILDA.RPM_435);
 
